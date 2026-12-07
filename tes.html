@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Person ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .heart-bg {
+      position: fixed;
+      top: -10vh;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Main Card */
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(255, 105, 135, 0.25);
+      z-index: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .heart-icon {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: heartbeat 1.5s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #d6336c;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Love Counter Box */
+    .counter-box {
+      background: #fff0f3;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 20px 0;
+      border: 1px dashed #ff758f;
+    }
+
+    .counter-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c9184a;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .counter-time {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #800f2f;
+    }
+
+    /* Interactive Button */
+    .btn {
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 77, 109, 0.5);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Hidden Love Letter */
+    .secret-message {
+      display: none;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #ffccd5;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .secret-message p {
+      font-style: italic;
+      color: #4a4a4a;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #d6336c;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart-icon">💖</div>
+    <!-- CUSTOMIZE: Change her name below -->
+    <h1>Hey My Love, [Irene]</h1>
+    
+    <p>
+      I made this little corner of the internet just for you, because you make my world brighter every single day.
+    </p>
+
+    <div class="counter-box">
+      <div class="counter-title">Loving you for</div>
+      <div class="counter-time" id="loveTimer">Calculating...</div>
+    </div>
+
+    <button class="btn" id="revealBtn" onclick="revealLove()">Tap for a Surprise 💌</button>
+
+    <div class="secret-message" id="secretMessage">
+      <p>
+        "Thank you for being my best friend, my safe place, and my greatest adventure. 
+        No matter where life takes us, my favorite place will always be right next to you."
+      </p>
+      <!-- CUSTOMIZE: Change your name below -->
+      <div class="signature">Forever yours, [Farhan] ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    // 1. CUSTOMIZE YOUR ANNIVERSARY DATE HERE (Format: YYYY-MM-DDTHH:MM:SS)
+    const startDate = new Date("2017-05-13T14:30:13");
+
+    function updateTimer() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("loveTimer").innerText = 
+        `${days} Days, ${hours} Hrs, ${minutes} Mins, ${seconds} Secs`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 2. Reveal Secret Message + Burst of Hearts
+    function revealLove() {
+      const msg = document.getElementById("secretMessage");
+      const btn = document.getElementById("revealBtn");
+      
+      msg.style.display = "block";
+      btn.innerText = "I Love You So Much! 💕";
+      
+      // Burst extra hearts
+      for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+    }
+
+    // 3. Floating Background Hearts Generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart-bg");
+      const hearts = ["❤️", "💖", "💕", "💗", "🌸"];
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+      
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    // Create gentle falling hearts continuously
+    setInterval(createHeart, 600);
+  </script>
+</body>
+</html>
